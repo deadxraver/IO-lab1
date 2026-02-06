@@ -103,6 +103,10 @@ struct sbiret sbi_get_impl_version(void) {
 }
 
 void printi(long n) {
+  if (n < 0) {
+    putchar('-');
+    n = -n;
+  }
   if (n == 0) {
     putchar('0');
   }
