@@ -17,6 +17,6 @@ void boot(void) {
   );
 }
 
-struct sbi_ret sbi_call(void) {
-  return (struct sbi_ret) {.error = 0, .value = 0};
+struct sbiret sbi_call(void) {
+  return (struct sbiret) {.error = 0, .value = 0};
 }

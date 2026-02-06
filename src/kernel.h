@@ -2,7 +2,7 @@
 
 #define _KERNEL_H
 
-struct sbi_ret {
+struct sbiret {
   long error;
   union {
     long value;
