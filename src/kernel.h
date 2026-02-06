@@ -25,6 +25,10 @@ long putchar(long ch);
 
 void prints(char* s);
 
+void printi(long n);
+
 void sbi_shutdown(void);
+
+struct sbiret sbi_get_impl_version(void);
 
 #endif // !_KERNEL_H

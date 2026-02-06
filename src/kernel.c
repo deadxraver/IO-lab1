@@ -9,7 +9,9 @@ void kernel_main(void) {
     putchar(c);
     putchar('\n');
     if (c == '1') {
-      // TODO:
+      struct sbiret ret = sbi_get_impl_version();
+      printi(ret.value);
+      putchar('\n');
     }
     else if (c == '2') {
       // TODO: 
@@ -80,4 +82,18 @@ void prints(char* s) {
 
 void sbi_shutdown(void) {
   sbi_call(0, 0, 0, 0, 0, 0, 0, SBI_SHUTDOWN_ECALL);
+}
+
+struct sbiret sbi_get_impl_version(void) {
+  return sbi_call(0, 0, 0, 0, 0, 0, 2, 0x10);
+}
+
+void printi(long n) {
+  if (n == 0) {
+    putchar('0');
+  }
+  while (n) {
+    putchar(n % 10 + '0');
+    n /= 10;
+  }
 }
