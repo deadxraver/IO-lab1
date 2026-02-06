@@ -17,7 +17,7 @@ void kernel_main(void) {
       // TODO: 
     }
     else if (c == '3') {
-      // TODO: 
+      sbi_hart_stop();
     }
     else if (c == '4') {
       sbi_shutdown();
@@ -96,4 +96,8 @@ void printi(long n) {
     putchar(n % 10 + '0');
     n /= 10;
   }
+}
+
+struct sbiret sbi_hart_stop(void) {
+  return sbi_call(0, 0, 0, 0, 0, 0, 0x1, HART_STATE_MANAGMENT_EXT_EID);
 }

@@ -6,6 +6,7 @@
 #define GETCHAR_CALL 0x02
 #define GETCHAR_ERR  -1
 #define SBI_SHUTDOWN_ECALL 0x08
+#define HART_STATE_MANAGMENT_EXT_EID 0x48534D
 
 struct sbiret {
   long error;
@@ -30,5 +31,7 @@ void printi(long n);
 void sbi_shutdown(void);
 
 struct sbiret sbi_get_impl_version(void);
+
+struct sbiret sbi_hart_stop(void);
 
 #endif // !_KERNEL_H
