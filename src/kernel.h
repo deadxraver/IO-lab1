@@ -34,4 +34,6 @@ struct sbiret sbi_get_impl_version(void);
 
 struct sbiret sbi_hart_stop(void);
 
+struct sbiret sbi_hart_get_status(unsigned long hartid);
+
 #endif // !_KERNEL_H

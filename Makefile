@@ -17,7 +17,7 @@ build: src/*
 	$(CC) $(CFLAGS) -Wl,-Tkernel.ld -Wl,-Map=kernel.map -o $(BUILD)/kernel.elf src/kernel.c
 
 qemu: build
-	$(QEMU) -machine virt -bios default -nographic -serial mon:stdio --no-reboot -kernel $(BUILD)/kernel.elf
+	$(QEMU) -smp 2 -machine virt -bios default -nographic -serial mon:stdio --no-reboot -kernel $(BUILD)/kernel.elf
 
 clean:
 	rm -rf build target *.map

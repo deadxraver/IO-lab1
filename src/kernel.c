@@ -3,8 +3,8 @@
 extern char __bss[], __bss_end[], __stack_top[];
 
 void kernel_main(void) {
-  prints("enter number from 1 to 4:\n");
   for (;;) {
+  prints("enter number from 1 to 4:\n");
     char c = getchar();
     putchar(c);
     putchar('\n');
@@ -14,7 +14,21 @@ void kernel_main(void) {
       putchar('\n');
     }
     else if (c == '2') {
-      // TODO: 
+      prints("Enter hart number: ");
+      long c = getchar();
+      putchar(c);
+      putchar('\n');
+      struct sbiret ret = sbi_hart_get_status(c - '0');
+      if (ret.error) {
+        prints("Error: ");
+        printi(ret.error);
+        putchar('\n');
+      }
+      else {
+        prints("State ID: ");
+        printi(ret.value);
+        putchar('\n');
+      }
     }
     else if (c == '3') {
       sbi_hart_stop();
@@ -100,4 +114,8 @@ void printi(long n) {
 
 struct sbiret sbi_hart_stop(void) {
   return sbi_call(0, 0, 0, 0, 0, 0, 0x1, HART_STATE_MANAGMENT_EXT_EID);
+}
+
+struct sbiret sbi_hart_get_status(unsigned long hartid) {
+  return sbi_call(hartid, 0, 0, 0, 0, 0, 2, HART_STATE_MANAGMENT_EXT_EID);
 }
