@@ -22,4 +22,6 @@ long getchar(void);
 
 long putchar(long ch);
 
+void prints(char* s);
+
 #endif // !_KERNEL_H

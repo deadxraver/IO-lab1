@@ -3,6 +3,7 @@
 extern char __bss[], __bss_end[], __stack_top[];
 
 void kernel_main(void) {
+  prints("hello\n");
   for (;;) {
     char c = getchar();
     putchar(c);
@@ -53,4 +54,10 @@ long getchar(void) {
 
 long putchar(long ch) {
   return legacy_sbi_call(ch, 0, 0, 0, 0, 0, 0, PUTCHAR_CALL);
+}
+
+void prints(char* s) {
+  for (; *s; ++s) {
+    putchar(*s);
+  }
 }
