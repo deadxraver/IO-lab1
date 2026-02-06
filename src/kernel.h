@@ -5,6 +5,7 @@
 #define PUTCHAR_CALL 0x01
 #define GETCHAR_CALL 0x02
 #define GETCHAR_ERR  -1
+#define SBI_SHUTDOWN_ECALL 0x08
 
 struct sbiret {
   long error;
@@ -23,5 +24,7 @@ long getchar(void);
 long putchar(long ch);
 
 void prints(char* s);
+
+void sbi_shutdown(void);
 
 #endif // !_KERNEL_H

@@ -3,10 +3,26 @@
 extern char __bss[], __bss_end[], __stack_top[];
 
 void kernel_main(void) {
-  prints("hello\n");
+  prints("enter number from 1 to 4:\n");
   for (;;) {
     char c = getchar();
     putchar(c);
+    putchar('\n');
+    if (c == '1') {
+      // TODO:
+    }
+    else if (c == '2') {
+      // TODO: 
+    }
+    else if (c == '3') {
+      // TODO: 
+    }
+    else if (c == '4') {
+      sbi_shutdown();
+    }
+    else {
+      prints("Unknown number\n");
+    }
   }
 }
 
@@ -60,4 +76,8 @@ void prints(char* s) {
   for (; *s; ++s) {
     putchar(*s);
   }
+}
+
+void sbi_shutdown(void) {
+  sbi_call(0, 0, 0, 0, 0, 0, 0, SBI_SHUTDOWN_ECALL);
 }
