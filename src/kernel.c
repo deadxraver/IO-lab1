@@ -4,45 +4,45 @@ extern char __bss[], __bss_end[], __stack_top[];
 
 void kernel_main(void) {
   for (;;) {
-  prints("Enter number from 1 to 4:");
-  print_newline();
+  prints("Enter number from 1 to 4:\n");
+  struct sbiret ret;
     char c = getchar();
     putchar(c);
-    print_newline();
+    putchar('\n');
     switch (c){
       case '1':
-        struct sbiret ret = sbi_get_impl_version();
+        ret = sbi_get_impl_version();
         printi(ret.value);
-        print_newline();
+        putchar('\n');
         break;
       case '2':
         prints("Enter hart number: ");
         long c = getchar();
         putchar(c);
-        print_newline();
-        struct sbiret ret = sbi_hart_get_status(c - '0');
+        putchar('\n');
+        ret = sbi_hart_get_status(c - '0');
         if (ret.error) {
           prints("Error: ");
           printi(ret.error);
-          print_newline();
+          putchar('\n');
         }
         else {
           prints("State ID: ");
           printi(ret.value);
-          print_newline();
+          putchar('\n');
         }
         break;
       case '3':
         sbi_hart_stop();
-        print_newline();
+        putchar('\n');
         break;
       case '4':
         sbi_shutdown();
-        print_newline();
+        putchar('\n');
         break;
       default:
         prints("Unknown number\n");
-        print_newline();
+        putchar('\n');
         break;
     }
   }
@@ -128,8 +128,4 @@ struct sbiret sbi_hart_stop(void) {
 
 struct sbiret sbi_hart_get_status(unsigned long hartid) {
   return sbi_call(hartid, 0, 0, 0, 0, 0, 2, HART_STATE_MANAGMENT_EXT_EID);
-}
-
-void print_newline(){
-  putchar('\n');
 }

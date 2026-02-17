@@ -36,4 +36,6 @@ struct sbiret sbi_hart_stop(void);
 
 struct sbiret sbi_hart_get_status(unsigned long hartid);
 
+void print_newline(void);
+
 #endif // !_KERNEL_H
