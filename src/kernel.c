@@ -4,40 +4,46 @@ extern char __bss[], __bss_end[], __stack_top[];
 
 void kernel_main(void) {
   for (;;) {
-  prints("enter number from 1 to 4:\n");
+  prints("Enter number from 1 to 4:");
+  print_newline();
     char c = getchar();
     putchar(c);
-    putchar('\n');
-    if (c == '1') {
-      struct sbiret ret = sbi_get_impl_version();
-      printi(ret.value);
-      putchar('\n');
-    }
-    else if (c == '2') {
-      prints("Enter hart number: ");
-      long c = getchar();
-      putchar(c);
-      putchar('\n');
-      struct sbiret ret = sbi_hart_get_status(c - '0');
-      if (ret.error) {
-        prints("Error: ");
-        printi(ret.error);
-        putchar('\n');
-      }
-      else {
-        prints("State ID: ");
+    print_newline();
+    switch (c){
+      case '1':
+        struct sbiret ret = sbi_get_impl_version();
         printi(ret.value);
-        putchar('\n');
-      }
-    }
-    else if (c == '3') {
-      sbi_hart_stop();
-    }
-    else if (c == '4') {
-      sbi_shutdown();
-    }
-    else {
-      prints("Unknown number\n");
+        print_newline();
+        break;
+      case '2':
+        prints("Enter hart number: ");
+        long c = getchar();
+        putchar(c);
+        print_newline();
+        struct sbiret ret = sbi_hart_get_status(c - '0');
+        if (ret.error) {
+          prints("Error: ");
+          printi(ret.error);
+          print_newline();
+        }
+        else {
+          prints("State ID: ");
+          printi(ret.value);
+          print_newline();
+        }
+        break;
+      case '3':
+        sbi_hart_stop();
+        print_newline();
+        break;
+      case '4':
+        sbi_shutdown();
+        print_newline();
+        break;
+      default:
+        prints("Unknown number\n");
+        print_newline();
+        break;
     }
   }
 }
@@ -122,4 +128,8 @@ struct sbiret sbi_hart_stop(void) {
 
 struct sbiret sbi_hart_get_status(unsigned long hartid) {
   return sbi_call(hartid, 0, 0, 0, 0, 0, 2, HART_STATE_MANAGMENT_EXT_EID);
+}
+
+void print_newline(){
+  putchar('\n');
 }
