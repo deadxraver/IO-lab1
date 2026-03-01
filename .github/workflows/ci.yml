@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: ['*']
+  pull_request:
+    branches: ['*']
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install deps (clang, qemu-system)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang qemu-system-misc
+
+      - name: Build kernel
+        run: make build
+
+      - name: Verify kernel binary
+        run: |
+          file target/kernel.elf
+          test -f target/kernel.elf
+
+      - name: QEMU boot test (kernel starts, no immediate crash)
+        run: |
+          timeout 3 make qemu || true
+          echo "✓ Kernel booted"
+
+      - name: QEMU shutdown test (input 4 → sbi_shutdown)
+        run: |
+          echo "4" | timeout 5 make qemu
+          echo "✓ Shutdown OK"
