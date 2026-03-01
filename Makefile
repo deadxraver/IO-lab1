@@ -1,10 +1,8 @@
 .PHONY: all clean
 
-PREFIX=riscv64-linux-gnu
-#CC=$(PREFIX)-gcc
-#CFLAGS=-std=c11 -O2 -g3 -Wall -Wextra -march=rv32im -mabi=ilp32 -ffreestanding -nostdlib
-CC=clang
-CFLAGS=-std=c11 -O2 -g3 -Wall -Wextra --target=riscv32 -ffreestanding -nostdlib
+PREFIX=riscv64-unknown-elf
+CC=$(PREFIX)-gcc
+CFLAGS=-std=c11 -O2 -g3 -Wall -Wextra -march=rv32im -mabi=ilp32 -ffreestanding -nostdlib
 QEMU=qemu-system-riscv32
 
 BUILD=target
