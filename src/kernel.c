@@ -4,40 +4,46 @@ extern char __bss[], __bss_end[], __stack_top[];
 
 void kernel_main(void) {
   for (;;) {
-  prints("enter number from 1 to 4:\n");
+  prints("Enter number from 1 to 4:\n");
+  struct sbiret ret;
     char c = getchar();
     putchar(c);
     putchar('\n');
-    if (c == '1') {
-      struct sbiret ret = sbi_get_impl_version();
-      printi(ret.value);
-      putchar('\n');
-    }
-    else if (c == '2') {
-      prints("Enter hart number: ");
-      long c = getchar();
-      putchar(c);
-      putchar('\n');
-      struct sbiret ret = sbi_hart_get_status(c - '0');
-      if (ret.error) {
-        prints("Error: ");
-        printi(ret.error);
-        putchar('\n');
-      }
-      else {
-        prints("State ID: ");
+    switch (c){
+      case '1':
+        ret = sbi_get_impl_version();
         printi(ret.value);
         putchar('\n');
-      }
-    }
-    else if (c == '3') {
-      sbi_hart_stop();
-    }
-    else if (c == '4') {
-      sbi_shutdown();
-    }
-    else {
-      prints("Unknown number\n");
+        break;
+      case '2':
+        prints("Enter hart number: ");
+        long c = getchar();
+        putchar(c);
+        putchar('\n');
+        ret = sbi_hart_get_status(c - '0');
+        if (ret.error) {
+          prints("Error: ");
+          printi(ret.error);
+          putchar('\n');
+        }
+        else {
+          prints("State ID: ");
+          printi(ret.value);
+          putchar('\n');
+        }
+        break;
+      case '3':
+        sbi_hart_stop();
+        putchar('\n');
+        break;
+      case '4':
+        sbi_shutdown();
+        putchar('\n');
+        break;
+      default:
+        prints("Unknown number\n");
+        putchar('\n');
+        break;
     }
   }
 }
